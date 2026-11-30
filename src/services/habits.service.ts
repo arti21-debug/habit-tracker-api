@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { CreateHabitInput, Habit } from "../types/habit.js";
+import type { CreateHabitInput, Habit, UpdateHabitInput } from "../types/habit.js";
 
 const habits: Habit[] = [];
 
@@ -16,4 +16,24 @@ export function createHabit(input: CreateHabitInput): Habit {
   };
   habits.push(habit);
   return habit;
+}
+
+export function getHabitById(id: string): Habit | undefined {
+  return habits.find((habit) => habit.id === id);
+}
+
+export function updateHabit(id: string, input: UpdateHabitInput): Habit | undefined {
+  const habit = getHabitById(id);
+  if (!habit) return undefined;
+
+  Object.assign(habit, input);
+  return habit;
+}
+
+export function deleteHabit(id: string): boolean {
+  const index = habits.findIndex((habit) => habit.id === id);
+  if (index === -1) return false;
+
+  habits.splice(index, 1);
+  return true;
 }

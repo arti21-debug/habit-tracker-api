@@ -12,3 +12,7 @@ export interface Habit {
 }
 
 export type CreateHabitInput = Omit<Habit, "id" | "isArchived" | "createdAt">;
+
+export type UpdateHabitInput = Partial<CreateHabitInput> & {
+  isArchived?: boolean;
+}
