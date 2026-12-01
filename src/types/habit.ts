@@ -1,3 +1,4 @@
+// Основная структура привычки
 export interface Habit {
   id: string;
   name: string;
@@ -9,10 +10,4 @@ export interface Habit {
   days: number[];
   isArchived: boolean;
   createdAt: string;
-}
-
-export type CreateHabitInput = Omit<Habit, "id" | "isArchived" | "createdAt">;
-
-export type UpdateHabitInput = Partial<CreateHabitInput> & {
-  isArchived?: boolean;
 }
