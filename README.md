@@ -1,26 +1,78 @@
 # habit-tracker-api
+
 Habit Tracker REST API (Node.js, Express, PostgreSQL).
 Work in progress: migrating the frontend from Supabase to a custom backend.
 
+## Tech stack
+
+Node.js, Express 5, TypeScript, Zod (validation). PostgreSQL + Prisma coming in week 2.
+
+## Getting started
+
+Requirements: Node.js 22+.
+
+```bash
+git clone https://github.com/arti21-debug/habit-tracker-api.git
+cd habit-tracker-api
+npm install
+cp .env.example .env
+npm run dev
+```
+
+The server starts on http://localhost:3000 (check `GET /health`).
+
+## Scripts
+
+| Script           | Description                   |
+| ---------------- | ----------------------------- |
+| `npm run dev`    | Start in watch mode (tsx)     |
+| `npm run build`  | Compile TypeScript to `dist/` |
+| `npm start`      | Run the compiled server       |
+| `npm run lint`   | Run ESLint                    |
+| `npm run format` | Format code with Prettier     |
+
+## Error format
+
+```json
+{
+  "message": "Validation failed",
+  "issues": [{ "path": "name", "message": "..." }]
+}
+```
+
+`issues` is present only for validation errors (400). Unknown routes and missing resources return 404, unexpected errors return 500 without details.
+
+## Project structure
+
+```
+src/
+├── routes/        # URL + method -> controller
+├── controllers/   # HTTP layer (req/res, status codes)
+├── services/      # business logic (no HTTP)
+├── schemas/       # Zod schemas
+├── middleware/    # validation, error handler
+├── errors/        # HttpError
+└── types/
+```
+
 ## Scope (API v1)
 
-| Method | Path | Auth | Description | Success |
-|---|---|---|---|---|
-| GET | /health | no | Проверка, что сервер жив | 200 |
-| POST | /auth/register | no | Регистрация | 201 |
-| POST | /auth/login | no | Вход, выдача токена | 200 |
-| GET | /auth/me | yes | Текущий пользователь (включая timezone и avatarUrl) | 200 |
-| PATCH | /auth/me | yes | Обновление данных пользователя (timezone, имя) | 200 |
-| GET | /habits | yes | Мои привычки с отметками выполнения | 200 |
-| POST | /habits | yes | Создание привычки | 201 |
-| GET | /habits/:id | yes | Привычка по id | 200 |
-| PATCH | /habits/:id | yes | Изменение привычки (в т.ч. архивация через isArchived) | 200 |
-| DELETE | /habits/:id | yes | Удаление привычки | 204 |
-| GET | /habits/:id/completions | yes | Отметки привычки (период: ?from=&to=) | 200 |
-| PUT | /habits/:id/completions/:date | yes | Отметить выполненной за дату | 200 |
-| DELETE | /habits/:id/completions/:date | yes | Отменить отметку за дату | 204 |
-| GET | /habits/:id/stats | yes | Стрики и статистика привычки | 200 |
-
+| Method | Path                          | Auth | Description                                            | Success |
+| ------ | ----------------------------- | ---- | ------------------------------------------------------ | ------- |
+| GET    | /health                       | no   | Проверка, что сервер жив                               | 200     |
+| POST   | /auth/register                | no   | Регистрация                                            | 201     |
+| POST   | /auth/login                   | no   | Вход, выдача токена                                    | 200     |
+| GET    | /auth/me                      | yes  | Текущий пользователь (включая timezone и avatarUrl)    | 200     |
+| PATCH  | /auth/me                      | yes  | Обновление данных пользователя (timezone, имя)         | 200     |
+| GET    | /habits                       | yes  | Мои привычки с отметками выполнения                    | 200     |
+| POST   | /habits                       | yes  | Создание привычки                                      | 201     |
+| GET    | /habits/:id                   | yes  | Привычка по id                                         | 200     |
+| PATCH  | /habits/:id                   | yes  | Изменение привычки (в т.ч. архивация через isArchived) | 200     |
+| DELETE | /habits/:id                   | yes  | Удаление привычки                                      | 204     |
+| GET    | /habits/:id/completions       | yes  | Отметки привычки (период: ?from=&to=)                  | 200     |
+| PUT    | /habits/:id/completions/:date | yes  | Отметить выполненной за дату                           | 200     |
+| DELETE | /habits/:id/completions/:date | yes  | Отменить отметку за дату                               | 204     |
+| GET    | /habits/:id/stats             | yes  | Стрики и статистика привычки                           | 200     |
 
 ## Out of scope
 
@@ -32,7 +84,7 @@ Work in progress: migrating the frontend from Supabase to a custom backend.
 
 ## Progress
 
-- [ ] Week 1: Express, TypeScript, validation
+- [x] Week 1: Express, TypeScript, validation
 - [ ] Week 2: PostgreSQL and Prisma
 - [ ] Week 3: Authorization
 - [ ] Week 4: Business logic

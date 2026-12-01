@@ -31,7 +31,10 @@ export function getHabitById(id: string): Habit | undefined {
 }
 
 // Обновляет существующую привычку и возвращает её или undefined, если она не найдена
-export function updateHabit(id: string, input: UpdateHabitInput): Habit | undefined {
+export function updateHabit(
+  id: string,
+  input: UpdateHabitInput,
+): Habit | undefined {
   const habit = getHabitById(id);
   if (!habit) return undefined;
 

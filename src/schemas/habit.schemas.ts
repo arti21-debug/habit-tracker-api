@@ -14,5 +14,7 @@ export const updateHabitSchema = createHabitSchema.partial().extend({
   isArchived: z.boolean().optional(),
 });
 
+export const habitIdParamsSchema = z.object({ id: z.uuid() });
+
 export type CreateHabitInput = z.infer<typeof createHabitSchema>;
 export type UpdateHabitInput = z.infer<typeof updateHabitSchema>;
