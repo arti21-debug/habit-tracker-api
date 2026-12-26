@@ -5,17 +5,22 @@ Work in progress: migrating the frontend from Supabase to a custom backend.
 
 ## Tech stack
 
-Node.js, Express 5, TypeScript, Zod (validation). PostgreSQL + Prisma coming in week 2.
+Node.js, Express 5, TypeScript, Zod (validation), PostgreSQL + Prisma 7.
+
+The `/habits` endpoints still keep data in memory. Moving them to the database is the next part of week 2.
 
 ## Getting started
 
-Requirements: Node.js 22+.
+Requirements: Node.js 22+ and a PostgreSQL database (for example, a free [Neon](https://neon.com) project).
 
 ```bash
 git clone https://github.com/arti21-debug/habit-tracker-api.git
 cd habit-tracker-api
 npm install
-cp .env.example .env
+cp .env.example .env   # then put your database URLs into .env
+npm run db:migrate     # create tables
+npm run db:generate    # generate Prisma Client
+npm run db:seed        # demo data (optional)
 npm run dev
 ```
 
@@ -23,13 +28,17 @@ The server starts on http://localhost:3000 (check `GET /health`).
 
 ## Scripts
 
-| Script           | Description                   |
-| ---------------- | ----------------------------- |
-| `npm run dev`    | Start in watch mode (tsx)     |
-| `npm run build`  | Compile TypeScript to `dist/` |
-| `npm start`      | Run the compiled server       |
-| `npm run lint`   | Run ESLint                    |
-| `npm run format` | Format code with Prettier     |
+| Script                | Description                       |
+| --------------------- | --------------------------------- |
+| `npm run dev`         | Start in watch mode (tsx)         |
+| `npm run build`       | Compile TypeScript to `dist/`     |
+| `npm start`           | Run the compiled server           |
+| `npm run lint`        | Run ESLint                        |
+| `npm run format`      | Format code with Prettier         |
+| `npm run db:migrate`  | Create and apply migrations (dev) |
+| `npm run db:generate` | Generate Prisma Client            |
+| `npm run db:seed`     | Fill the database with demo data  |
+| `npm run db:studio`   | Browse the data in Prisma Studio  |
 
 ## Error format
 
@@ -45,6 +54,9 @@ The server starts on http://localhost:3000 (check `GET /health`).
 ## Project structure
 
 ```
+prisma/
+├── schema.prisma  # data models
+└── migrations/    # SQL history of schema changes
 src/
 ├── routes/        # URL + method -> controller
 ├── controllers/   # HTTP layer (req/res, status codes)
@@ -52,6 +64,8 @@ src/
 ├── schemas/       # Zod schemas
 ├── middleware/    # validation, error handler
 ├── errors/        # HttpError
+├── lib/           # Prisma Client
+├── scripts/       # database seed
 └── types/
 ```
 
